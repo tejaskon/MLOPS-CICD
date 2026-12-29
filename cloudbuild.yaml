@@ -1,0 +1,17 @@
+steps:
+  - name: "python:3.11-slim"
+    id: "train-register-deploy"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install --no-cache-dir -r requirements.txt
+        python train_register_deploy.py
+    env:
+      - "PROJECT_ID=${PROJECT_ID}"
+      - "REGION=${_REGION}"
+      - "ENDPOINT_ID=${_ENDPOINT_ID}"
+      - "BUCKET_NAME=white-watch-464115-t0-ml-artifacts"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
